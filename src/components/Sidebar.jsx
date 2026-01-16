@@ -1,9 +1,9 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, ShoppingBag, Package, Users, LogOut } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, Package, Users, LogOut, Sun, Moon } from 'lucide-react';
 import { auth } from '../firebase';
 
-const Sidebar = ({ user }) => {
+const Sidebar = ({ user, theme, toggleTheme }) => {
     const navItems = [
         { name: 'Tableau de bord', path: '/', icon: LayoutDashboard },
         { name: 'Produits', path: '/perfumes', icon: Package },
@@ -31,6 +31,11 @@ const Sidebar = ({ user }) => {
             </nav>
 
             <div className="sidebar-footer">
+                <button className="theme-btn" onClick={toggleTheme}>
+                    {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+                    <span>{theme === 'dark' ? 'Mode Clair' : 'Mode Sombre'}</span>
+                </button>
+
                 {user && (
                     <button className="logout-btn" onClick={() => auth.signOut()}>
                         <LogOut size={20} />
